@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tine's space · Kristine Mae M. Paradero</title>
+    <!-- Google Fonts: Pacifico (cute rounded script logo), Plus Jakarta Sans, Instrument Serif & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & COHESIVE BLUSH / ROSE PINK PALETTE
+           ===================================================================== */
+        :root {
+            --bg-main: #fff7fa;
+            --bg-surface: #ffffff;
+            --bg-soft: #ffeef4;
+            --bg-pill: #fce7f3;
+            --border-subtle: #fbcfe8;
+            --border-strong: #f472b6;
+            --text-primary: #3b0d22;
+            --text-secondary: #6e354f;
+            --text-muted: #9d5c79;
+            --pink-primary: #e11d74;
+            --pink-dark: #be185d;
+            --pink-glow: rgba(225, 29, 116, 0.14);
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-script: 'Pacifico', cursive;
+            --font-hand: 'Caveat', cursive;
+            --shadow-card: 0 10px 30px -10px rgba(190, 24, 93, 0.09);
+            --shadow-hover: 0 16px 36px -12px rgba(225, 29, 116, 0.18);
+        }
+
+        /* =====================================================================
+           BASE & RESET
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================================================================
+           FIXED FULL-SCREEN MOVING BACKGROUND VIDEO & SOFT BLUSH OVERLAY
+           ===================================================================== */
+        .video-bg-wrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -2;
+            pointer-events: none;
+            background-color: var(--bg-main);
+        }
+
+        .video-bg-wrapper video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%) translateZ(0);
+            filter: none;
+            image-rendering: high-quality;
+            pointer-events: none;
+        }
+
+        .video-bg-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 247, 250, 0.56) 0%,
+                rgba(255, 238, 244, 0.50) 50%,
+                rgba(255, 247, 250, 0.60) 100%
+            );
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =====================================================================
+           LAYOUT UTILITIES & SCROLL REVEAL
+           ===================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        section {
+            padding: 4.5rem 0;
+            border-bottom: 1px solid rgba(251, 207, 232, 0.65);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================================
+           HEADER & NAVIGATION
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 247, 250, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .brand-logo {
+            font-family: var(--font-script);
+            font-size: clamp(1.75rem, 3.8vw, 2.05rem);
+            font-weight: 400;
+            text-transform: lowercase;
+            letter-spacing: 0.01em;
+            color: var(--pink-primary);
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.1;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .brand-logo:hover {
+            color: var(--pink-dark);
+            transform: scale(1.03);
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 1.45rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .desktop-nav a {
+            padding: 0.35rem 0.25rem;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink-primary);
+            border-radius: 999px;
+            transition: width 0.22s ease;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--pink-primary);
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(225, 29, 116, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            background: var(--bg-soft);
+            border-color: var(--border-strong);
+        }
+
+        @media (min-width: 860px) {
+            .desktop-nav {
+                display: flex;
+            }
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Mobile Navigation Drawer */
+        .nav-drawer {
+            display: none;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem 1.4rem;
+            box-shadow: 0 20px 40px -15px rgba(190, 24, 93, 0.15);
+        }
+
+        .nav-drawer.open {
+            display: block;
+            animation: slideDown 0.22s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .drawer-grid {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .drawer-link {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 0.95rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .drawer-link:hover {
+            background: var(--bg-soft);
+            color: var(--pink-primary);
+        }
+
+        /* =====================================================================
+           HERO SECTION & SQUARE POLAROID PHOTO FRAME
+           ===================================================================== */
+        .hero {
+            padding: 4.5rem 0 5rem;
+            position: relative;
+        }
+
+        .hero-blob {
+            position: absolute;
+            top: -30px;
+            right: -50px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(255, 247, 250, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.75rem;
+            align-items: center;
+        }
+
+        @media (min-width: 820px) {
+            .hero-grid {
+                grid-template-columns: 1.25fr 0.85fr;
+                gap: 3rem;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-title em {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--pink-primary);
+            font-size: 1.1em;
+        }
+
+        .hero-sub {
+            font-size: 1.08rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 1.85rem;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.85rem 1.55rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #f43f8e 0%, #e11d74 100%);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 600;
+            box-shadow: 0 10px 24px -8px rgba(225, 29, 116, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px rgba(225, 29, 116, 0.62);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.85rem 1.55rem;
+            border-radius: 999px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-soft);
+            border-color: var(--border-strong);
+        }
+
+        /* Square Polaroid Frame (1:1 aspect ratio + pink washi tape) */
+        .polaroid-wrap {
+            position: relative;
+            max-width: 335px;
+            margin: 0 auto;
+            width: 100%;
+            padding-top: 0.8rem;
+        }
+
+        .polaroid-tape {
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 106px;
+            height: 26px;
+            background: rgba(244, 114, 182, 0.36);
+            border-left: 1px dashed rgba(255, 255, 255, 0.75);
+            border-right: 1px dashed rgba(255, 255, 255, 0.75);
+            z-index: 5;
+            backdrop-filter: blur(2px);
+        }
+
+        .polaroid-frame {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 14px 14px 22px 14px;
+            box-shadow: 0 18px 38px -12px rgba(190, 24, 93, 0.18), 0 4px 12px rgba(59, 13, 34, 0.05);
+            transform: rotate(1.5deg);
+            transition: transform 0.28s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) translateY(-3px);
+        }
+
+        .polaroid-square {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(145deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.25rem;
+            color: var(--pink-dark);
+        }
+
+        .polaroid-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-monogram {
+            width: 82px;
+            height: 82px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--pink-primary);
+            margin-bottom: 0.75rem;
+            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.12);
+        }
+
+        .placeholder-hint {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .placeholder-subhint {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+
+        .polaroid-caption {
+            margin-top: 14px;
+            text-align: center;
+            font-family: var(--font-hand);
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+        }
+
+        /* =====================================================================
+           SECTION HEADERS (01 / ABOUT ME ... 08 / CONTACT & CONNECT)
+           ===================================================================== */
+        .section-header {
+            margin-bottom: 2.35rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--pink-primary);
+            margin-bottom: 0.55rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.22;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 640px;
+        }
+
+        /* =====================================================================
+           01 / ABOUT ME
+           ===================================================================== */
+        .about-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        @media (min-width: 768px) {
+            .about-card {
+                padding: 2.65rem;
+            }
+        }
+
+        .about-lead {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .about-paragraphs {
+            display: grid;
+            gap: 1.1rem;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+
+        .about-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 1.65rem;
+            padding-top: 1.35rem;
+            border-top: 1px dashed var(--border-subtle);
+        }
+
+        .about-chip {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--pink-dark);
+            background: var(--bg-soft);
+            border: 1px solid var(--border-subtle);
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        /* =====================================================================
+           02 / HOBBIES & INTERESTS
+           ===================================================================== */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+        }
+
+        @media (min-width: 640px) {
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 920px) {
+            .hobbies-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .hobby-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-strong);
+        }
+
+        .hobby-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .hobby-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* =====================================================================
+           03 / UNFORGETTABLE MEMORIES
+           ===================================================================== */
+        .memories-list {
+            display: grid;
+            gap: 1.15rem;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        @media (min-width: 680px) {
+            .memory-card {
+                grid-template-columns: auto 1fr auto;
+                align-items: start;
+                gap: 1.5rem;
+                padding: 1.85rem;
+            }
+        }
+
+        .memory-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .memory-num {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--pink-primary);
+            background: var(--bg-soft);
+            border: 1px solid var(--border-subtle);
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .memory-body h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .memory-body p {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+
+        .memory-date {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            background: var(--bg-pill);
+            padding: 0.32rem 0.75rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           04 / ACHIEVEMENTS
+           ===================================================================== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+        }
+
+        @media (min-width: 720px) {
+            .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            align-items: flex-start;
+        }
+
+        .achievement-star {
+            font-size: 1.2rem;
+            color: var(--pink-primary);
+            background: var(--bg-soft);
+            border: 1px solid var(--border-subtle);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .achievement-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .achievement-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           05 / SKILLS & TALENTS
+           ===================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 580px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.45rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.45rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+        }
+
+        .skill-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .skill-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--pink-primary);
+        }
+
+        /* =====================================================================
+           06 / DREAMS & FUTURE GOALS
+           ===================================================================== */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+        }
+
+        @media (min-width: 820px) {
+            .goals-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .goal-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.7rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .goal-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--pink-primary);
+        }
+
+        .goal-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .goal-card p {
+            font-size: 0.91rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           07 / PHOTO GALLERY
+           ===================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.7rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe4ec 0%, #fbcfe8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.85rem;
+            color: var(--pink-dark);
+            margin-bottom: 0.7rem;
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-emoji {
+            font-size: 1.85rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .gallery-placeholder-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            opacity: 0.85;
+        }
+
+        .gallery-caption h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.18rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .gallery-note {
+            margin-top: 1.35rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* =====================================================================
+           08 / CONTACT & CONNECT
+           ===================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 720px) {
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.93);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.45rem 1.55rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-strong);
+            background: var(--bg-soft);
+        }
+
+        .contact-platform {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--pink-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-handle {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .contact-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* =====================================================================
+           FOOTER & CLOSING MESSAGE
+           ===================================================================== */
+        .site-footer {
+            padding: 3rem 0 3.25rem;
+            background: rgba(255, 255, 255, 0.94);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-closing {
+            text-align: center;
+            max-width: 560px;
+            margin: 0 auto 2rem;
+            padding-bottom: 1.85rem;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .footer-closing h3 {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: var(--pink-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-closing p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-inner {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .footer-copy {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--pink-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .back-to-top:hover {
+            background: var(--bg-pill);
+            transform: translateY(-2px);
+        }
+    /* Floating Vinyl Music Player */
+.music-player-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9998;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px 8px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #3d242e;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #f8c8dc;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(219, 112, 147, 0.25);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.music-player-btn:hover {
+    background: #fff0f5;
+    transform: translateY(-2px);
+}
+
+.music-player-btn.playing {
+    background: #fff5f8;
+    border-color: #e05288;
+}
+
+/* Spinning Vinyl Disk */
+.vinyl-disk {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        #2b1e24 0px,
+        #2b1e24 2px,
+        #443039 3px,
+        #2b1e24 4px
+    );
+    border: 2px solid #f8c8dc;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    animation: spinVinyl 3.5s linear infinite;
+    animation-play-state: paused;
+}
+
+/* Pink Center Label + Spindle Hole */
+.vinyl-disk::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #e05288;
+}
+
+.vinyl-disk::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+/* Spin only when playing */
+.music-player-btn.playing .vinyl-disk {
+    animation-play-state: running;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+    </style>
+</head>
+<body id="top">
+    <!-- Background Music -->
+<audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-player-btn" id="music-toggle-btn" aria-label="Toggle background music">
+    <span class="vinyl-disk"></span>
+    <span id="music-label">Click to play my favorite song while browsing</span>
+</button>
+
+    <!-- =====================================================================
+         MOVING FULL-SCREEN BACKGROUND VIDEO (pinkbg.mp4) + SOFT PINK OVERLAY
+         ===================================================================== -->
+    <div class="video-bg-wrapper" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+            <source src="pinkbg.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-bg-overlay" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         HEADER & NAVIGATION (Lowercase script brand + clean unnumbered nav links)
+         ===================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo">tine's space</a>
+
+            <!-- Desktop Navigation Links (No numbers) -->
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a href="#about">About</a>
+                <a href="#hobbies">Hobbies</a>
+                <a href="#memories">Memories</a>
+                <a href="#skills">Skills</a>
+                <a href="#goals">Goals</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <!-- Responsive Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer (No numbers) -->
+        <div class="nav-drawer" id="navDrawer">
+            <div class="drawer-grid">
+                <a href="#about" class="drawer-link">About</a>
+                <a href="#hobbies" class="drawer-link">Hobbies</a>
+                <a href="#memories" class="drawer-link">Memories</a>
+                <a href="#skills" class="drawer-link">Skills</a>
+                <a href="#goals" class="drawer-link">Goals</a>
+                <a href="#gallery" class="drawer-link">Gallery</a>
+                <a href="#contact" class="drawer-link">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             HERO SECTION (Direct greeting + Square Polaroid Photo Frame)
+             ===================================================================== -->
+        <section class="hero">
+            <div class="hero-blob"></div>
+            <div class="container hero-grid">
+                <div>
+                    <h1 class="hero-title">
+                        Hi, I'm <em>Kristine Mae M. Paradero</em>
+                    </h1>
+                    <p class="hero-sub">
+                        Welcome to tine's space — my personal website wherein you'll get to know me more. Scroll down to read more info about me, enjoy!
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#about" class="btn-primary">Get to know me ↗</a>
+                        <a href="#gallery" class="btn-secondary">Explore my photos</a>
+                    </div>
+                </div>
+
+                <!-- Square Polaroid Photo Frame (1:1 aspect ratio + pink washi tape) -->
+                <div class="polaroid-wrap">
+                    <div class="polaroid-tape" aria-hidden="true"></div>
+                    <div class="polaroid-frame">
+                        <!-- EDITABLE PHOTO: Replace the div inside .polaroid-square with <img src="your-photo.jpg" alt="Kristine Mae M. Paradero"> -->
+                        <div class="polaroid-square">
+                            <img src="images/polaroid.jpg" alt="Kristine Mae M. Paradero">
+                           <div class="polaroid-photo">    
+                            </div>
+                        </div>
+                        <p class="polaroid-caption">yearner of the year</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             01 / ABOUT ME
+             ===================================================================== -->
+        <section id="about" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">01 / ABOUT ME</span>
+                    <h2 class="section-title">Life at a glance.</h2>
+                </div>
+
+                <div class="about-card">
+                    <p class="about-lead">
+                        I'm Kristine Mae M. Paradero, an 18-year-old from Lucena City, Philippines, currently taking up Bachelor of Science in Information Technology at Dalubhasaan ng Lungsod ng Lucena (DLL).
+                    </p>
+
+                    <div class="about-paragraphs">
+                        <p>
+                            Born on January 21, 2008, I'm a simple yet adventurous and clumsy Aquarius with countless hobbies that I love exploring whenever something sparks my interest, even if I haven't mastered all of them yet. 
+                        </p>  
+                        <p>
+                            To the people close to me, I try to be a thoughtful friend, sister, and daughter who always puts others first before myself. At the same time, I'm very indecisive, can be a little lazy on slow days, and often enjoy isolating in my bedroom just relaxing and scrolling on my phone. I'm also not naturally clingy or overly affectionate, so showing care out loud isn't always easy for me—even when I care deeply.
+                        </p>
+                        <p>
+                            My favorite color is pink, and music is my favorite way to express myself. I am really naughty when I am around with the people I'm comfortable with. 
+                        </p>
+                    </div>
+
+                    <div class="about-chips">
+                        <span class="about-chip">🎂 Jan 21, 2008 · Aquarius</span>
+                        <span class="about-chip">📍 Lucena City, Philippines</span>
+                        <span class="about-chip">💻 BSIT · DLL</span>
+                        <span class="about-chip">🎀 Pink Lover</span>
+                        <span class="about-chip">🎤 Vocalist</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             02 / HOBBIES & INTERESTS
+             ===================================================================== -->
+        <section id="hobbies" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">02 / HOBBIES &amp; INTERESTS</span>
+                    <h2 class="section-title">The little passions, late-night jams, and random hobbies I love.</h2>
+                </div>
+
+                <div class="hobbies-grid">
+                    <article class="hobby-card">
+                        <div class="hobby-icon">🎤</div>
+                        <h3>Music &amp; Singing</h3>
+                        <p>
+                            I play guitar, piano, and bass, and love listening to John Mayer, NIKI, Lany, Queen, MYMP, and classic OPM. I'm also the vocalist of the BSIT band, "Walang Kanen Buseng" in this year's foundation day in DLL.                        </p>
+                    </article>
+
+                    <article class="hobby-card">
+                        <div class="hobby-icon">✏️</div>
+                        <h3>Portrait Sketching</h3>
+                        <p>
+                            I enjoy traditional pencil sketching on paper and casual painting whenever inspiration strikes.
+                        </p>
+                    </article>
+
+                    <article class="hobby-card">
+                        <div class="hobby-icon">✍️</div>
+                        <h3>Writing Poetry &amp; Lyrics</h3>
+                        <p>
+                            Writing poems and turning personal feelings into original song lyrics is my favorite quiet outlet when emotions are hard to say out loud.
+                        </p>
+                    </article>
+
+                    <article class="hobby-card">
+                        <div class="hobby-icon">🏕️</div>
+                        <h3>Outdoor &amp; Active Time</h3>
+                        <p>
+                            When my adventurous side kicks in, I enjoy afternoon jogging, cycling, badminton, and quiet evenings stargazing outdoors with friends.
+                        </p>
+                    </article>
+
+                    <article class="hobby-card">
+                        <div class="hobby-icon">🛏️</div>
+                        <h3>Cozy Room Downtime</h3>
+                        <p>
+                            On slow days, my favorite place is my bedroom—watching movies and series, listening to music, and recharging in peace.
+                        </p>
+                    </article>
+
+                    <article class="hobby-card">
+                        <div class="hobby-icon">🐣</div>
+                        <h3>Baby Animals</h3>
+                        <p>
+                            While aggressive animals make me nervous about getting bitten, adorable tiny baby animals will always melt my heart from a safe distance.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             03 / UNFORGETTABLE MEMORIES
+             ===================================================================== -->
+        <section id="memories" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">03 / UNFORGETTABLE MEMORIES</span>
+                    <h2 class="section-title">Core memories I'll always carry with me.</h2>
+                </div>
+
+                <div class="memories-list">
+                    <article class="memory-card">
+                        <div class="memory-num">01</div>
+                        <div class="memory-body">
+                            <h3>DLL Battle of the Band Champion 2026</h3>
+                            <p>
+                                Stepping on stage as the vocalist of "Walang Kanen Buseng" alongside our department seniors—and winning the championship title together—is a music memory I will treasure forever.
+                            </p>
+                        </div>
+                        <span class="memory-date">October 23, 2026</span>
+                    </article>
+
+                    <article class="memory-card">
+                        <div class="memory-num">02</div>
+                        <div class="memory-body">
+                            <h3>My 18th Birthday</h3>
+                            <p>
+                                Celebrating my 18th birthday with my family and friends, marking a significant milestone in my life.
+                            </p>
+                        </div>
+                        <span class="memory-date">January 21, 2026</span>
+                    </article>
+
+                    <article class="memory-card">
+                        <div class="memory-num">03</div>
+                        <div class="memory-body">
+                            <h3>"Shine in a Bottle" Community Project &amp; SHS Graduation</h3>
+                            <p>
+                                Earning 1st Runner-Up at the Grade 12 Expo and the Best Community Engagement Award for our livelihood project, serving as Teatro Anyo vocal head, and graduating with Honors and academic excellence at STI College Lucena.
+                            </p>
+                        </div>
+                        <span class="memory-date">May – June 2026</span>
+                    </article>
+
+                    <article class="memory-card">
+                        <div class="memory-num">04</div>
+                        <div class="memory-body">
+                            <h3>Being part of Soul Sourfers Chorale(choir)</h3>
+                            <p>
+                                Competing with the other choristers around the Quezon Province and performing at Quezon Convention Center back in Junior High School.
+                            </p>
+                        </div>
+                        <span class="memory-date">December 9, 2022</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             04 / ACHIEVEMENTS
+             ===================================================================== -->
+        <section id="achievements" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">04 / ACHIEVEMENTS</span>
+                    <h2 class="section-title">Small wins and big milestones along the way.</h2>
+                </div>
+
+                <div class="achievements-grid">
+                    <article class="achievement-card">
+                        <div class="achievement-star">✧</div>
+                        <div>
+                            <h3>DLL Battle of the Band 2026 Champion</h3>
+                            <p>
+                                Won 1st place as the lead vocalist of "Walang Kanen Buseng" with our department seniors.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="achievement-card">
+                        <div class="achievement-star">✧</div>
+                        <div>
+                            <h3>SHS Academic Honors &amp; Leadership</h3>
+                            <p>
+                                Earned Academic Honors and led student singers as Teatro Anyo Vocal Department Head at STI College Lucena.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="achievement-card">
+                        <div class="achievement-star">✧</div>
+                        <div>
+                            <h3>Theatrical Skit champion</h3>
+                            <p>
+                                Won 1st place in the theatrical skit competition in DLL Foundation Day 2026 with classmates and our department seniors, showcasing our creativity and teamwork on stage.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             05 / SKILLS & TALENTS
+             ===================================================================== -->
+        <section id="skills" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">05 / SKILLS &amp; TALENTS</span>
+                    <h2 class="section-title">Things I'm good at and skills I'm still practicing.</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <span class="skill-name">Singing &amp; Stage Performance</span>
+                        <span class="skill-tag">Live vocals &amp; band frontwoman</span>
+                    </div>
+                    <div class="skill-card">
+                        <span class="skill-name">Guitar, Piano &amp; Bass</span>
+                        <span class="skill-tag">Multi-instrumentalist</span>
+                    </div>
+                    <div class="skill-card">
+                        <span class="skill-name">Learning Drums</span>
+                        <span class="skill-tag">Newly practicing rhythm &amp; beats</span>
+                    </div>
+                    <div class="skill-card">
+                        <span class="skill-name">Songwriting &amp; Poetry</span>
+                        <span class="skill-tag">Original lyrics &amp; verses</span>
+                    </div>
+                    <div class="skill-card">
+                        <span class="skill-name">Traditional Sketching</span>
+                        <span class="skill-tag">Pencil portraits &amp; painting</span>
+                    </div>
+                    <div class="skill-card">
+                        <span class="skill-name">Teamwork &amp; Empathy</span>
+                        <span class="skill-tag">Always showing up for others</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             06 / DREAMS & FUTURE GOALS
+             ===================================================================== -->
+        <section id="goals" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">06 / DREAMS &amp; FUTURE GOALS</span>
+                    <h2 class="section-title">Practical steps today, big dreams for tomorrow.</h2>
+                </div>
+
+                <div class="goals-grid">
+                    <article class="goal-card">
+                        <span class="goal-label">SHORT-TERM GOAL</span>
+                        <h3>Finish and survive college (BSIT) strong &amp; become financially independent</h3>
+                        <p>
+                            Although Architecture and Psychology were my original dream courses, I chose BSIT because it's practical and I got the chance to be a scholar student in DLL. Right now, my goal is to finish my degree and build solid tech skills so I can earn on my own without depending on my parents.
+                        </p>
+                    </article>
+
+                    <article class="goal-card">
+                        <span class="goal-label">MY DREAM CAREER</span>
+                        <h3>Perform my own songs &amp; pursue Architecture</h3>
+                        <p>
+                            My biggest dream is to become a musician and perform my original songs in front of a crowd. Alongside music, I still plan to study Architecture once I can fund my own education.
+                        </p>
+                    </article>
+
+                    <article class="goal-card">
+                        <span class="goal-label">IN FIVE YEARS</span>
+                        <h3>Funding my own dreams &amp; giving my family a good life</h3>
+                        <p>
+                            In five years, I see myself working an IT job to fund my own Architecture studies or performing live on stage, while giving my family and parents a comfortable, happy life.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             07 / PHOTO GALLERY
+             ===================================================================== -->
+        <section id="gallery" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">07 / PHOTO GALLERY</span>
+                    <h2 class="section-title">Little snapshots from the moments that shaped me.</h2>
+                </div>
+
+                <!-- EDITABLE GALLERY PHOTOS: Replace the placeholder div inside each .gallery-thumb with <img src="your-photo.jpg" alt="..."> -->
+                <div class="gallery-grid">
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                                <img src="images/band.jpeg" alt="Members of Walang Kanen Buseng celebrate their win at the 2026 DLL Battle of the Band, standing together onstage with joyful expressions">
+
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>Band Championship</h4>
+                            <p>Winning DLL Battle of the Band 2026 with Walang Kanen Buseng.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                            <img src="images/mic.jpeg" alt="Kristine Mae M. Paradero singing onstage with the band Walang Kanen Buseng, under bright stage lights and a lively atmosphere">
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>Stage Performance</h4>
+                            <p>Singing live under the spotlight with the band.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                            <img src="images/shs.jpeg" alt="Kristine Mae M. Paradero graduating from STI College Lucena in June 2026, wearing her cap and gown">
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>SHS Graduation</h4>
+                            <p>Graduating from STI College Lucena in July 2026.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                           <img src="images/sketch.jpeg" alt="Kristine Mae M. Paradero working on a portrait sketch in her notebook, surrounded by various art supplies">
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>Portrait Sketchbook</h4>
+                            <p>Pencil portrait sketches and painting.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                            <img src="images/skit.jpeg" alt="Kristine Mae M. Paradero and her classmates performing a theatrical skit on stage, dressed in creative costumes and using props">
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>Theatrical skit</h4>
+                            <p>Champion &amp; Best costume and props</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <div class="gallery-thumb">
+                            <img src="images/pink.jpeg" alt="A collection of pink-themed everyday snapshots and favorite memories, including flowers, fashion, and personal items">
+                        </div>
+                        <figcaption class="gallery-caption">
+                            <h4>Pink Aesthetic Days</h4>
+                            <p>Favorite memories in pink.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <p class="gallery-note">
+                    Note: All photos are personal snapshots and memories, except for the band performance photo, which was taken by a professional photographer during the DLL Battle of the Band 2026.
+        </section>
+
+        <!-- =====================================================================
+             08 / CONTACT & CONNECT
+             ===================================================================== -->
+        <section id="contact" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">08 / CONTACT &amp; CONNECT</span>
+                    <h2 class="section-title">Say hi or follow along with my journey.</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <a href="mailto:kristinemaeparadero21@gmail.com" class="contact-card">
+                        <span class="contact-platform">✉ Email</span>
+                        <span class="contact-handle">kristinemaeparadero21@gmail.com</span>
+                        <span class="contact-hint">Send me an email anytime</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <span class="contact-platform">↗ Facebook</span>
+                        <span class="contact-handle">Kristine Paradero</span>
+                        <span class="contact-hint">Connect with me on Facebook</span>
+                    </a>
+
+                    <a href="https://www.instagram.com/keiluvskei/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <span class="contact-platform">↗ Instagram</span>
+                        <span class="contact-handle">@keiluvskei</span>
+                        <span class="contact-hint">Follow along on Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER & CLOSING MESSAGE
+         ===================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-closing">
+                <h3>Thanks for visiting! 🌸</h3>
+                <p>
+                    Thanks for stopping by tine's space — hope you enjoyed getting to know a little piece of my story.
+                </p>
+            </div>
+
+            <div class="footer-inner">
+                <a href="#top" class="brand-logo">tine's space</a>
+                <p class="footer-copy">
+                    © 2026 Kristine Mae M. Paradero
+                </p>
+                <a href="#top" class="back-to-top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT (Responsive Mobile Drawer & Subtle Scroll Reveal)
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menuToggle');
+            const navDrawer = document.getElementById('navDrawer');
+            const drawerLinks = document.querySelectorAll('.drawer-link');
+
+            // Toggle mobile navigation drawer
+            if (menuToggle && navDrawer) {
+                menuToggle.addEventListener('click', () => {
+                    const isOpen = navDrawer.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', isOpen);
+                    menuToggle.textContent = isOpen ? '✕' : '☰';
+                });
+
+                drawerLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navDrawer.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        menuToggle.textContent = '☰';
+                    });
+                });
+            }
+
+            // Subtle scroll reveal animation for sections
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('visible'));
+            }
+        });
+    </script>
+    <script>
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    const enterBtn = document.getElementById('enter-portfolio-btn');
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle-btn');
+    const musicLabel = document.getElementById('music-label');
+
+    bgMusic.volume = 0.4;
+
+    function updateMusicUI(isPlaying) {
+        if (isPlaying) {
+            musicBtn.classList.add('playing');
+            musicLabel.textContent = 'Now playing: With a smile - Eraserheads';
+        } else {
+            musicBtn.classList.remove('playing');
+            musicLabel.textContent = 'Paused';
+        }
+    }
+
+    if (enterBtn) {
+        enterBtn.addEventListener('click', () => {
+            welcomeOverlay.classList.add('hidden');
+            bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+        });
+    }
+
+    musicBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            updateMusicUI(true);
+        } else {
+            bgMusic.pause();
+            updateMusicUI(false);
+        }
+    });
+</script>
+</body>
+</html>
